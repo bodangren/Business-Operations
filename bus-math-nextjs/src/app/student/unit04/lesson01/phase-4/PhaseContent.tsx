@@ -1,104 +1,88 @@
+"use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState } from "react";
 
+const demandOptions = [
+  { label: "Quiet weekend", orders: 60 },
+  { label: "Typical weekend", orders: 90 },
+  { label: "Busy weekend", orders: 120 },
+];
+const wasteTarget = 3;
+
+/** @returns A simulator for the trade-off between waste and unmet demand. */
 export default function Phase4Content() {
+  const [demand, setDemand] = useState(90);
+  const [prepared, setPrepared] = useState(95);
+  const sold = Math.min(prepared, demand);
+  const wasted = prepared - sold;
+  const unmet = demand - sold;
+  const wasteRate = prepared === 0 ? null : (wasted / prepared) * 100;
+  const meetsWasteTarget = wasted * 100 <= prepared * wasteTarget;
+  const meetsDemand = unmet === 0;
 
-  const weekendScenarios = [
-    {
-      id: "s1",
-      scenario: "It's Saturday morning and you have 50 croissants left. The bakery manager asks: Should we discount the remaining croissants or throw them out?",
-      choices: [
-        { id: "a", text: "Full price all day", consequence: "May sell 30, waste 20" },
-        { id: "b", text: "Discount after 2pm", consequence: "May sell 45, waste 5" },
-        { id: "c", text: "Donate to food bank", consequence: "Zero profit but good PR" }
-      ],
-      correctChoice: "b",
-      explanation: "A 2pm discount strategy typically captures price-sensitive customers while there's still time to sell. This reduces waste without sacrificing morning full-price sales."
-    },
-    {
-      id: "s2",
-      scenario: "Weather forecast says rain for Sunday. Historical data shows 30% drop in foot traffic. You normally stock 90 croissants. How many should you order?",
-      choices: [
-        { id: "a", text: "90 (same as normal)", consequence: "Likely 20+ unsold" },
-        { id: "b", text: "65 (30% reduction)", consequence: "May run out near closing" },
-        { id: "c", text: "75 (moderate cut)", consequence: "Balanced risk" }
-      ],
-      correctChoice: "c",
-      explanation: "A moderate reduction accounts for the rain but preserves some buffer for unexpected walk-by traffic. Exact prediction is impossible, but the 30% guideline is a reasonable starting point."
-    },
-    {
-      id: "s3",
-      scenario: "Staff scheduling: You can schedule 2 or 3 baristas. Two costs $100, three costs $150. Saturday sales average $800. Which choice gives better profit?",
-      choices: [
-        { id: "a", text: "2 baristas", consequence: "May lose some customers, profit ~$700" },
-        { id: "b", text: "3 baristas", consequence: "Better service, profit ~$650" },
-        { id: "c", text: "Need more data first", consequence: "Wise to gather info before deciding" }
-      ],
-      correctChoice: "c",
-      explanation: "The right answer is 'need more data.' Before choosing, you'd want to know: How many customers are lost with 2 baristas? Is the $50 difference worth the customer experience? This is exactly what descriptive statistics will help calculate."
-    }
-  ]
+  let feedback = "This plan covers demand and meets the waste target.";
+  if (wasteRate === null) {
+    feedback = "This plan leaves orders unfilled. Prepare at least one croissant to calculate a waste rate.";
+  } else if (!meetsDemand) {
+    feedback = "This plan meets the waste target, but it leaves orders unfilled. Try preparing more.";
+  } else if (!meetsWasteTarget) {
+    feedback = "This plan covers demand, but it exceeds the waste target. Try preparing fewer.";
+  }
 
   return (
-    <div className="bg-gradient-to-br from-slate-50 to-orange-50">
-      <div className="space-y-6">
-
-        <div className="max-w-4xl mx-auto space-y-8">
-        <Card className="mb-8 bg-orange-50 border-orange-200">
-          <CardHeader>
-            <CardTitle className="text-2xl text-orange-800">Independent Practice: Weekend Decision Simulator</CardTitle>
-          </CardHeader>
-          <CardContent className="prose max-w-none">
-            <p>
-              Now it's your turn to make some bounded business decisions. Remember: you don't have all the answers yet—that's what the rest of this unit will teach you. But you can use your business judgment to make reasonable choices.
-            </p>
-            <p className="text-sm text-gray-600 mt-4">
-              <strong>Instructions:</strong> Read each scenario, choose the option you think is best, then see the consequence. Think about why your choice matters to profit and waste.
-            </p>
-          </CardContent>
-        </Card>
-
-        {weekendScenarios.map((scenario) => (
-          <Card key={scenario.id} className="mb-6">
-            <CardHeader>
-              <CardTitle className="text-lg">{scenario.scenario}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {scenario.choices.map((choice) => (
-                  <div 
-                    key={choice.id}
-                    className="p-3 border rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
-                  >
-                    <div className="font-medium">{choice.text}</div>
-                    <div className="text-sm text-gray-600 mt-1">
-                      <strong>Consequence:</strong> {choice.consequence}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                <p className="text-sm text-blue-800">
-                  <strong>Analysis:</strong> {scenario.explanation}
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-
-        <Card className="mb-8 bg-amber-50 border-amber-200">
-          <CardHeader>
-            <CardTitle className="text-lg text-amber-800">Reflection</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm">
-              Notice how each decision involves trade-offs between profit and waste? In scenario 3, the right answer was "need more data"—because without numbers, you're just guessing. That's exactly why this unit exists. By the end, you'll have the statistical tools to make these decisions with confidence.
-            </p>
-          </CardContent>
-        </Card>
-        </div>
-
+    <section aria-labelledby="weekend-decision-heading" className="mx-auto max-w-4xl space-y-5 rounded-lg border border-slate-200 p-4 sm:p-6">
+      <div className="space-y-2">
+        <h3 id="weekend-decision-heading" className="text-xl font-semibold text-slate-900 sm:text-2xl">
+          Weekend Decision Simulator
+        </h3>
+        <p className="text-sm text-slate-700">
+          Choose a demand scenario. Change how many croissants you prepare until you cover all orders and waste 3% or less.
+        </p>
+        <p className="text-sm text-slate-600">
+          Each order is for one croissant. The demand figures are estimates. The simulator treats unsold croissants as waste.
+        </p>
       </div>
-    </div>
-  )
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="grid gap-2 text-sm font-medium text-slate-900">
+          Demand scenario
+          <select
+            value={demand}
+            onChange={(event) => setDemand(Number(event.target.value))}
+            className="min-h-11 w-full rounded-md border border-slate-400 bg-white px-3 text-slate-900"
+          >
+            {demandOptions.map(({ label, orders }) => (
+              <option key={orders} value={orders}>{label} ({orders} orders)</option>
+            ))}
+          </select>
+        </label>
+        <div>
+          <label htmlFor="weekend-prepared" className="flex justify-between gap-2 text-sm font-medium text-slate-900">
+            Croissants prepared <span className="tabular-nums">{prepared}</span>
+          </label>
+          <input
+            id="weekend-prepared"
+            type="range"
+            min={0}
+            max={150}
+            value={prepared}
+            onChange={(event) => setPrepared(Number(event.target.value))}
+            className="mx-0 h-11 w-full accent-blue-700"
+          />
+        </div>
+      </div>
+
+      <div aria-live="polite" aria-atomic="true" className="space-y-3">
+        <dl className="grid grid-cols-2 gap-3 border-y border-slate-200 py-4 sm:grid-cols-4">
+          <div><dt className="text-sm text-slate-600">Sold</dt><dd className="text-xl font-semibold tabular-nums">{sold}</dd></div>
+          <div><dt className="text-sm text-slate-600">Wasted</dt><dd className="text-xl font-semibold tabular-nums">{wasted}</dd></div>
+          <div><dt className="text-sm text-slate-600">Unfilled orders</dt><dd className="text-xl font-semibold tabular-nums">{unmet}</dd></div>
+          <div><dt className="text-sm text-slate-600">Waste rate</dt><dd className="text-xl font-semibold tabular-nums">
+            {wasteRate === null ? "Undefined" : `${wasteRate.toFixed(2)}%`}
+          </dd></div>
+        </dl>
+        <p className="text-sm font-medium text-slate-900">{feedback}</p>
+      </div>
+    </section>
+  );
 }

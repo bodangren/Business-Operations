@@ -1,7 +1,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BarChart } from "@/components/charts/BarChart";
+import WeekendSalesChart from "./WeekendSalesChart";
 
+/** @returns The guided practice and the chart of croissants sold. */
 export default function Phase3Content() {
 
   return (
@@ -67,29 +68,11 @@ export default function Phase3Content() {
 
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle>Visualizing the Data</CardTitle>
+            <CardTitle>Croissants Sold by Weekend</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-4">Let's visualize this data to make it easier to understand. A bar chart is a great way to compare sales on different days.</p>
-            <div className="h-80">
-            <BarChart 
-              data={{
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                datasets: [
-                  {
-                    label: 'Saturday',
-                    data: [120, 110, 135, 125],
-                    backgroundColor: '#fb923c',
-                  },
-                  {
-                    label: 'Sunday',
-                    data: [85, 80, 90, 88],
-                    backgroundColor: '#f97316',
-                  },
-                ],
-              }}
-            />
-            </div>
+            <p className="mb-4">Compare the number of croissants sold on Saturday and Sunday each week.</p>
+            <WeekendSalesChart />
           </CardContent>
         </Card>
         </div>
