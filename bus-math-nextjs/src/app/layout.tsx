@@ -1,21 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { StudyDataProvider } from "@/contexts/StudyDataContext";
 
-const inter = Inter({
+const inter = localFont({
+  src: [{ path: "./fonts/Inter.woff2", weight: "300 700" }],
   variable: "--font-body",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  adjustFontFallback: "Arial",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400", "500", "600", "700"],
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-400.woff2", weight: "400" },
+    { path: "./fonts/IBMPlexMono-500.woff2", weight: "500" },
+    { path: "./fonts/IBMPlexMono-600.woff2", weight: "600" },
+    { path: "./fonts/IBMPlexMono-700.woff2", weight: "700" },
+  ],
   variable: "--font-data",
-  subsets: ["latin"],
   display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -30,6 +35,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 }
 
+/** @returns The shared site layout around the current page. */
 export default function RootLayout({
   children,
 }: Readonly<{
