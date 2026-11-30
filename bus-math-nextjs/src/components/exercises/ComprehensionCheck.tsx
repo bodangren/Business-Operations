@@ -22,6 +22,23 @@ interface ComprehensionCheckProps {
   onComplete?: (score: number, totalQuestions: number) => void;
 }
 
+function shuffleAnswers(answers: string[], questionId: string) {
+  // The same question must render the same answer order on the server and client.
+  let seed = 2166136261;
+  for (const char of questionId) {
+    seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+  }
+
+  const ordered = [...answers];
+  for (let last = ordered.length - 1; last > 0; last--) {
+    seed = Math.imul(seed, 1664525) + 1013904223;
+    const position = (seed >>> 0) % (last + 1);
+    [ordered[last], ordered[position]] = [ordered[position], ordered[last]];
+  }
+  return ordered;
+}
+
+/** @returns A comprehension check with answer feedback. */
 export default function ComprehensionCheck({
   title = "Comprehension Check",
   description = "Test your understanding with these multiple choice questions.",
@@ -34,11 +51,11 @@ export default function ComprehensionCheck({
   const [submitted, setSubmitted] = useState(false);
   const [showResults, setShowResults] = useState(false);
 
-  // Randomize answer order for each question while keeping track of correct answers
+  // Keep the source answer available for scoring after shuffling.
   const shuffledQuestions = useMemo(() => {
     return questions.map(question => {
       const correctAnswer = question.answers[0];
-      const shuffledAnswers = [...question.answers].sort(() => Math.random() - 0.5);
+      const shuffledAnswers = shuffleAnswers(question.answers, question.id);
       return {
         ...question,
         shuffledAnswers,

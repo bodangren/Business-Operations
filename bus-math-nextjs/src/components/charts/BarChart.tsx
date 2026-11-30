@@ -108,6 +108,7 @@ interface BarChartProps {
       }
     }
   }
+  formatValue?: (value: number) => string
   showCard?: boolean
   className?: string
 }
@@ -145,6 +146,10 @@ function transformDataForRecharts(chartData: ChartData) {
   return { rechartsData, chartConfig }
 }
 
+/** Display the data as grouped bars with category labels and formatted values.
+ * @param props Chart data and display options.
+ * @returns The chart with its optional card.
+ */
 export function BarChart({
   title,
   description,
@@ -152,11 +157,13 @@ export function BarChart({
   height = 400,
   width,
   options = {},
+  formatValue = (value) => `$${value.toLocaleString()}`,
   showCard = true,
   className = ""
 }: BarChartProps) {
   const { rechartsData, chartConfig } = transformDataForRecharts(data)
   const isHorizontal = options.indexAxis === 'y'
+  const hasLongLabels = data.labels.some(label => label.length > 8)
   
   const chartContent = (
     <ChartContainer
@@ -166,49 +173,39 @@ export function BarChart({
     >
       <RechartsBarChart
         data={rechartsData}
-        layout={isHorizontal ? 'horizontal' : 'vertical'}
+        layout={isHorizontal ? 'vertical' : 'horizontal'}
         margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
       >
         <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="var(--color-border)" />
         
         {isHorizontal ? (
-          <>
-            <XAxis 
-              type="number" 
-              className="text-xs"
-              tickFormatter={(value) => `$${value.toLocaleString()}`}
-            />
-            <YAxis 
-              type="category" 
-              dataKey="name" 
-              className="text-xs"
-              width={80}
-            />
-          </>
+          <XAxis type="number" className="text-xs" tickFormatter={formatValue} />
         ) : (
-          <>
-            <XAxis 
-              dataKey="name" 
-              className="text-xs"
-              angle={data.labels.some(label => label.length > 8) ? -45 : 0}
-              textAnchor={data.labels.some(label => label.length > 8) ? 'end' : 'middle'}
-              height={data.labels.some(label => label.length > 8) ? 80 : 50}
-            />
-            <YAxis 
-              className="text-xs"
-              tickFormatter={(value) => `$${value.toLocaleString()}`}
-            />
-          </>
+          <XAxis
+            type="category"
+            dataKey="name"
+            className="text-xs"
+            angle={hasLongLabels ? -45 : 0}
+            textAnchor={hasLongLabels ? 'end' : 'middle'}
+            height={hasLongLabels ? 80 : 50}
+          />
         )}
-        
+        {isHorizontal ? (
+          <YAxis type="category" dataKey="name" className="text-xs" width={80} />
+        ) : (
+          <YAxis type="number" className="text-xs" tickFormatter={formatValue} />
+        )}
+
         <ChartTooltip
           cursor={{ fill: 'rgba(0, 0, 0, 0.1)' }}
           content={
             <ChartTooltipContent
-              formatter={(value, name) => [
-                `$${Number(value).toLocaleString()}`,
-                name
-              ]}
+              formatter={(value, name) => (
+                <div className="flex w-full justify-between gap-4">
+                  <span>{name}</span>
+                  <span className="font-mono tabular-nums">{formatValue(Number(value))}</span>
+                </div>
+              )}
               labelFormatter={(label) => `${label}`}
               indicator="dot"
             />
@@ -219,7 +216,7 @@ export function BarChart({
           <ChartLegend content={<ChartLegendContent />} />
         )}
         
-        {data.datasets.map((dataset, _index) => {
+        {data.datasets.map((dataset) => {
           const key = dataset.label.toLowerCase().replace(/\s+/g, '_')
           const colors = Array.isArray(dataset.backgroundColor) 
             ? dataset.backgroundColor 
@@ -233,7 +230,7 @@ export function BarChart({
               name={dataset.label}
               radius={[2, 2, 0, 0]}
             >
-              {Array.isArray(dataset.backgroundColor) && rechartsData.map((entry, cellIndex) => (
+              {Array.isArray(dataset.backgroundColor) && rechartsData.map((_, cellIndex) => (
                 <Cell key={`cell-${cellIndex}`} fill={colors[cellIndex] || colors[0]} />
               ))}
             </Bar>
