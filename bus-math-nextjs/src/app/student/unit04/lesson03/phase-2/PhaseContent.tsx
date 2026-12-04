@@ -27,7 +27,7 @@ export default function Phase2Content() {
                       className="absolute bottom-1 flex -translate-x-1/2 flex-col items-center text-xs tabular-nums"
                       style={{ left: ((count - 90) / 20) * 100 + "%" }}
                     >
-                      <span className={count === 100 ? "mb-4" : "mb-1"}>{count}</span>
+                      <span className={count === 100 ? "mb-6" : "mb-1"}>{count}</span>
                       <span className={`size-2.5 rounded-full ${color}`} />
                     </span>
                   ))}
