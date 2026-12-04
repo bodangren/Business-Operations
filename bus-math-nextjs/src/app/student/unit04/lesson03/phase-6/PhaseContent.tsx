@@ -22,8 +22,8 @@ export default function Phase6Content() {
                   <div>
                     <h4 className="font-medium text-indigo-900 text-sm">Statistical Tools</h4>
                     <ul className="text-xs text-indigo-800 space-y-1 mt-1">
-                      <li>• Calculate z-scores: z = (x - μ) / σ</li>
-                      <li>• Apply the ±2 rule for outlier detection</li>
+                      <li>• Calculate z-scores: z = (value − reference mean) ÷ reference standard deviation</li>
+                      <li>• Flag scores below −2 or above +2 for review</li>
                       <li>• Compare statistics with and without outliers</li>
                       <li>• Measure impact on planning calculations</li>
                     </ul>
@@ -85,8 +85,7 @@ export default function Phase6Content() {
               <div className="bg-white p-4 rounded border border-blue-200">
                 <h4 className="font-semibold text-blue-900 mb-2">Any Data Analysis Job</h4>
                 <p className="text-sm text-blue-800">
-                  Every dataset has outliers. Banks flag suspicious transactions, healthcare identifies 
-                  unusual test results, retailers spot异常的 purchase patterns.
+                  Banks can flag transactions for review. Retailers can check unusual purchase patterns.
                 </p>
               </div>
               <div className="bg-white p-4 rounded border border-blue-200">
@@ -106,8 +105,7 @@ export default function Phase6Content() {
               <div className="bg-white p-4 rounded border border-blue-200">
                 <h4 className="font-semibold text-blue-900 mb-2">Quality Control</h4>
                 <p className="text-sm text-blue-800">
-                  Manufacturing uses the same ±2 rule to identify defective products. The same 
-                  statistical thinking applies everywhere.
+                  Manufacturers can use limits to decide which measurements need review.
                 </p>
               </div>
             </div>
