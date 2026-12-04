@@ -8,32 +8,32 @@ const problems = [
   {
     id: 1,
     question: "Mean = $15.00, Std Dev = $5.00, Transaction = $25.00",
-    answer: "z = 2.0, borderline (not quite outlier)",
-    options: ["z = 2.0 - Outlier", "z = 2.0 - Borderline", "z = 1.67 - Normal", "z = 0.67 - Normal"]
+    answer: "z = 2.0 - On the boundary",
+    options: ["z = 2.0 - Flag", "z = 2.0 - On the boundary", "z = 1.67 - Inside the cutoff", "z = 0.67 - Inside the cutoff"]
   },
   {
     id: 2,
     question: "Mean = $12.50, Std Dev = $3.25, Transaction = $3.00",
-    answer: "z = -2.92 - Outlier (low)",
-    options: ["z = -2.92 - Outlier", "z = -0.38 - Normal", "z = -1.5 - Normal", "z = -2.92 - Borderline"]
+    answer: "z = -2.92 - Flag",
+    options: ["z = -2.92 - Flag", "z = -0.38 - Inside the cutoff", "z = -1.5 - Inside the cutoff", "z = -2.92 - On the boundary"]
   },
   {
     id: 3,
     question: "Mean = $20.00, Std Dev = $8.00, Transaction = $44.00",
-    answer: "z = 3.0 - Outlier",
-    options: ["z = 2.2 - Outlier", "z = 3.0 - Outlier", "z = 0.55 - Normal", "z = 1.5 - Normal"]
+    answer: "z = 3.0 - Flag",
+    options: ["z = 2.2 - Flag", "z = 3.0 - Flag", "z = 0.55 - Inside the cutoff", "z = 1.5 - Inside the cutoff"]
   },
   {
     id: 4,
     question: "Mean = $10.00, Std Dev = $2.50, Transaction = $10.00",
-    answer: "z = 0 - Normal",
-    options: ["z = 4.0 - Outlier", "z = 0 - Normal", "z = -4.0 - Outlier", "z = 2.5 - Borderline"]
+    answer: "z = 0 - Inside the cutoff",
+    options: ["z = 4.0 - Flag", "z = 0 - Inside the cutoff", "z = -4.0 - Flag", "z = 2.5 - On the boundary"]
   },
   {
     id: 5,
     question: "Mean = $18.00, Std Dev = $4.50, Transaction = $9.00",
-    answer: "z = -2.0 - Borderline",
-    options: ["z = -2.0 - Borderline", "z = -0.2 - Normal", "z = -4.0 - Outlier", "z = 1.0 - Normal"]
+    answer: "z = -2.0 - On the boundary",
+    options: ["z = -2.0 - On the boundary", "z = -0.2 - Inside the cutoff", "z = -4.0 - Flag", "z = 1.0 - Inside the cutoff"]
   }
 ]
 
@@ -60,6 +60,7 @@ function ProblemCard({ problem, onAnswer, selectedAnswer }: { problem: typeof pr
   )
 }
 
+/** @returns Five problems on the z-score and the review cutoff. */
 export default function Phase4Content() {
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [showResults, setShowResults] = useState(false)
@@ -69,7 +70,7 @@ export default function Phase4Content() {
   }
 
   const score = problems.filter(p => 
-    answers[p.id]?.includes(p.answer.split(' - ')[0])
+    answers[p.id] === p.answer
   ).length
 
   return (
@@ -139,11 +140,11 @@ export default function Phase4Content() {
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-white p-3 rounded border border-amber-200">
                 <h4 className="font-semibold text-amber-900">Z-Score Formula</h4>
-                <p className="text-sm">z = (x - μ) / σ</p>
+                <p className="text-sm">z = (value − reference mean) ÷ reference standard deviation</p>
               </div>
               <div className="bg-white p-3 rounded border border-amber-200">
                 <h4 className="font-semibold text-amber-900">The ±2 Rule</h4>
-                <p className="text-sm">|z| greater than 2 = outlier</p>
+                <p className="text-sm">Flag a value if |z| is greater than 2. A score of exactly ±2 is on the boundary.</p>
               </div>
             </div>
           </CardContent>

@@ -65,7 +65,7 @@ export default function Phase1Content() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="bg-white p-3 rounded border border-green-200">
                   <h4 className="font-semibold text-green-900">🔍 Detect Outliers</h4>
-                  <p className="text-sm text-green-800">Use z-scores to objectively measure how unusual each data point is</p>
+                  <p className="text-sm text-green-800">Compare spread, then use z-scores to measure distance from the mean</p>
                 </div>
                 <div className="bg-white p-3 rounded border border-green-200">
                   <h4 className="font-semibold text-green-900">⚖️ Make Quality Decisions</h4>

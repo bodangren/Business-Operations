@@ -23,7 +23,7 @@ const exitTicketQuestions = [
       "A $10 transaction when the mean is $12 and std dev is $8",
       "A $8 transaction when the mean is $12 and std dev is $8"
     ],
-    explanation: "z = (50-12)/8 = 4.75. This is greater than 2, so it's an outlier. The others: z=0.375, z=-0.25, z=-0.5 - all within normal range."
+    explanation: "z = (50-12)/8 = 4.75. This is greater than 2, so it is flagged for review. The other scores are inside the cutoff."
   },
   {
     id: "q3",
@@ -34,7 +34,7 @@ const exitTicketQuestions = [
       "Delete it immediately",
       "Ignore it because z-score is less than 2"
     ],
-    explanation: "Business context matters! No menu item costs $0.10. This is clearly a data entry error regardless of the z-score. Always combine statistics with business judgment."
+    explanation: "The price is low for this café. Compare it with the menu and receipt. Correct the value only if the records confirm an error."
   },
   {
     id: "q4",
@@ -60,6 +60,7 @@ const exitTicketQuestions = [
   }
 ]
 
+/** @returns The Lesson 3 comprehension check. */
 export default function Phase5Content() {
   return (
     <div className="bg-gray-50">

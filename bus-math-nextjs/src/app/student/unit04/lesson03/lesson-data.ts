@@ -7,20 +7,22 @@ export const lesson03Data = {
   sequence: 3,
   unitId: "mdrhlhv2yok8auw4s3s",
   learningObjectives: [
-    "Identify outliers using z-score analysis and business context",
+    "Explain and calculate sample standard deviation",
+    "Use z-scores and source evidence to review unusual values",
     "Evaluate data quality and defend cleaning decisions",
     "Explain why outliers matter to planning and forecasting"
   ],
   keyConcepts: [
-    "Z-scores: measuring how unusual a data point is",
-    "Outlier detection: the ±2 standard deviation rule",
+    "Standard deviation measures spread around the mean",
+    "Z-scores measure distance from the reference mean",
+    "Outlier detection: a ±2 review cutoff",
     "Data quality decisions: keep, flag, or remove"
   ],
   durationEstimateMinutes: 45,
   pedagogicalApproach: [
-    "Identify outliers and compute key statistics using Analysis ToolPak"
+    "Compare spread with a dot plot, then calculate a sample standard deviation and use it in a z-score"
   ],
-  rationale: "To teach students how to identify and handle outliers, and how to use the Analysis ToolPak to compute descriptive statistics.",
+  rationale: "Use the reference distribution to measure distance, then check source records before changing data.",
   status: "Draft"
 }
 
