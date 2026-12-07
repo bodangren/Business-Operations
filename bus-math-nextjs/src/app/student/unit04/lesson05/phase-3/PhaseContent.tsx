@@ -25,13 +25,13 @@ export default function Phase3Content() {
   }
 
   return (
-    <section className="max-w-4xl space-y-4">
-      <h3 className="text-xl font-semibold">Rehearse the duplicate check</h3>
+    <section className="max-w-4xl space-y-5 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-slate-900 sm:p-6">
+      <h3 className="text-2xl font-semibold tracking-tight text-indigo-950">Rehearse the duplicate check</h3>
       <p>This practice export records individual sales. Keep the first occurrence of each sale. Mark the later duplicate for exclusion from the clean data.</p>
-      <div className="overflow-x-auto rounded-md border">
+      <div className="overflow-x-auto rounded-lg border border-indigo-200 bg-white">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Raw receipt rows</caption>
-          <thead className="bg-slate-100 text-slate-900">
+          <thead className="bg-indigo-950 text-white">
             <tr>
               <th scope="col" className="p-2">Row</th>
               <th scope="col" className="p-2">Sale ID</th>
@@ -57,11 +57,23 @@ export default function Phase3Content() {
           </tbody>
         </table>
       </div>
-      <div aria-live="polite" aria-atomic="true" className="space-y-2 rounded-md border bg-slate-50 p-3 text-slate-900">
-        <p><strong>Raw records</strong> {receipts.length} rows, {rawCups} cups</p>
-        <p><strong>Clean preview</strong> {kept.length} rows, {cleanCups} cups</p>
-        <p>{feedback}</p>
-      </div>
+      <figure className="space-y-3 rounded-lg border border-indigo-200 bg-white p-4">
+        <figcaption className="font-semibold text-indigo-950">Compare cup totals</figcaption>
+        <div aria-live="polite" aria-atomic="true" className="space-y-3">
+          {[
+            { label: "Raw records", rows: receipts.length, cups: rawCups, color: "bg-indigo-600" },
+            { label: "Clean preview", rows: kept.length, cups: cleanCups, color: "bg-emerald-700" },
+          ].map(({ label, rows, cups, color }) => (
+            <div key={label} className="space-y-1">
+              <p className="flex flex-wrap justify-between gap-x-2 text-sm"><strong>{label}</strong><span>{rows} rows, {cups} cups</span></p>
+              <div aria-hidden="true" className="h-2.5 rounded-full bg-slate-200">
+                <div className={`h-full rounded-full ${color}`} style={{ width: `${(cups / rawCups) * 100}%` }} />
+              </div>
+            </div>
+          ))}
+          <p className="rounded-md bg-slate-100 p-3 text-sm">{feedback}</p>
+        </div>
+      </figure>
       <p>Explain why the raw total stays at 65 cups. Use the same check on weekend records in your workbook.</p>
     </section>
   )

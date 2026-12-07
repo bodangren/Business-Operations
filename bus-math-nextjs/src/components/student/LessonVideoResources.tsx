@@ -73,7 +73,11 @@ export default function LessonVideoResources({ unitId, lessonNumber }: LessonVid
         </details>
       ))}
       {selection.excel.length > 0 && (
-        <details open data-excel-review className="space-y-3">
+        <details open={selection.excelOpenByDefault !== false} data-excel-review className={
+          selection.excelOpenByDefault === false
+            ? "space-y-3 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-slate-900"
+            : "space-y-3"
+        }>
           <summary className="cursor-pointer text-sm font-medium text-primary">Optional Excel review</summary>
           <p className="pt-2 text-sm text-foreground/90">
             Missed class? Use these videos to review the Excel steps. Follow the class tutorial to build your workbook.

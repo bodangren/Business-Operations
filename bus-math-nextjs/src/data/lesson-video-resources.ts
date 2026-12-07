@@ -23,6 +23,7 @@ export interface LessonVideoSelection {
   excel: readonly LessonVideo[]
   relatedLessons: readonly LessonVideoReviewLink[]
   note: string
+  excelOpenByDefault?: boolean
 }
 
 // Content decisions and inspected segments are recorded in docs/lesson-video-audit.json.
@@ -430,7 +431,7 @@ const videos = {
     "title": "Excel Text To Columns Feature to Split a Column of Text Values. Excel Magic Trick 1905",
     "channel": "excelisfun",
     "topic": "Split a text column with Text to Columns",
-    "focus": "Select the source column. Use Data > Text to Columns, choose the delimiter, and set an empty destination range. Keep the original data. Use the class tutorial for TRIM, PROPER, CLEAN, and duplicate checks.",
+    "focus": "Select the source column. Use Data > Text to Columns, choose the delimiter, and set an empty destination range. Keep the original data. Use the Lesson 5 walkthrough for the day label formula and duplicate check.",
     "startSeconds": 52,
     "endSeconds": 131,
     "kind": "excel"
@@ -494,6 +495,7 @@ const lessonVideos: Partial<Record<UnitId, Record<number, LessonVideoSelection>>
   },
   unit04: {
     4: resources(["regression"]),
+    5: { ...resources(["text-columns"], [], "The video shows how to split text into columns. Use the worked formula below to clean day labels in this workbook."), excelOpenByDefault: false },
     6: resources([], [review("unit03", 6, "Dropdown and exact-match XLOOKUP")], "Use the earlier review for the selector. Use the class tutorial for this forecast model."),
     7: resources([], [review("unit04", 4, "Slope and model fit"), review("unit03", 6, "Dropdown and exact-match XLOOKUP")]),
     8: resources([], [review("unit04", 4, "Slope and model fit")]),
