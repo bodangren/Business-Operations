@@ -494,7 +494,6 @@ const lessonVideos: Partial<Record<UnitId, Record<number, LessonVideoSelection>>
   },
   unit04: {
     4: resources(["regression"]),
-    5: resources(["text-columns"]),
     6: resources([], [review("unit03", 6, "Dropdown and exact-match XLOOKUP")], "Use the earlier review for the selector. Use the class tutorial for this forecast model."),
     7: resources([], [review("unit04", 4, "Slope and model fit"), review("unit03", 6, "Dropdown and exact-match XLOOKUP")]),
     8: resources([], [review("unit04", 4, "Slope and model fit")]),

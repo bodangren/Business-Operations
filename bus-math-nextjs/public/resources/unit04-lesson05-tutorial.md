@@ -1,10 +1,32 @@
-# Lesson 5 Clean and summarize the records
+# Lesson 5 workbook steps
 
-Open [Unit04_L05_Start.xlsx](unit04-lesson05-student.xlsx).
+Open the workbook for your assigned group. Use the [Lesson 5 student starter](unit04-lesson05-student.xlsx) for individual practice.
 
-1. Compare the nine raw records with the eight rows in Analysis. Identify the exact duplicate. Keep the raw records.
-2. Check that weekends 1–8 are in source order. Clean the Day labels with TRIM and PROPER.
-3. Use COUNT on RawPOS[Weekend] and CleanPOS[Weekend]. The results are 9 and 8.
-4. Use AVERAGE, MEDIAN, and STDEV.S on the eight order counts. Divide total wasted units by total prepared units for the historical waste rate.
+## Verify the records on Data
 
-In Analysis C6, enter `=PROPER(TRIM(INDEX(RawPOS[Day text],CleanPOS[[#This Row],[Weekend]])))`. Fill to C13. In B16:B17, count the two numeric Weekend columns. Keep the numeric clean rows supplied in the file.
+Compare the final raw row with the matching weekend. Check the day label, orders, units prepared, and units wasted. Leave the raw table intact. On Analysis, confirm that the supplied eight numeric rows contain one row per weekend in order.
+
+## Build the Day column on Analysis
+
+Enter the formula below in C6. Fill it through C13.
+
+```excel
+=PROPER(TRIM(INDEX(RawPOS[Day text],CleanPOS[[#This Row],[Weekend]])))
+```
+
+The reference to the current row gives the weekend number. INDEX reads that position in the source Day text column. TRIM removes extra ordinary spaces. PROPER standardizes the capitalization. Check that the first and last labels match their raw records after cleanup.
+
+## Complete the summary on Analysis
+
+Check for eight numeric order entries with `=COUNT(CleanPOS[Orders])`. Check that the total prepared quantity is greater than zero before you divide.
+
+| Cell | Measure | Formula |
+| --- | --- | --- |
+| B16 | Raw records | `=COUNT(RawPOS[Weekend])` |
+| B17 | Clean records | `=COUNT(CleanPOS[Weekend])` |
+| B18 | Mean orders | `=AVERAGE(CleanPOS[Orders])` |
+| B19 | Median orders | `=MEDIAN(CleanPOS[Orders])` |
+| B20 | Sample standard deviation | `=STDEV.S(CleanPOS[Orders])` |
+| B21 | Historical waste rate | `=SUM(CleanPOS[Units wasted])/SUM(CleanPOS[Units prepared])` |
+
+Format B21 as a percentage. Check that Data has nine raw rows, Analysis has eight clean rows, and each Day value is Saturday. Submit the completed Analysis and one sentence that identifies the duplicate and the evidence for excluding it.

@@ -31,19 +31,19 @@ export const lesson05Phases = [
     id: "phase-1",
     phaseName: "Hook" as const,
     sequence: 1,
-    description: "Business scenario where data cleaning matters for investor decisions"
+    description: "Check the record count before forecasting weekend demand"
   },
   {
     id: "phase-2",
     phaseName: "Introduction" as const,
     sequence: 2,
-    description: "Data cleaning patterns, Excel tool locations, common failure modes"
+    description: "Check matching records, read the Day formula, and verify numeric inputs"
   },
   {
     id: "phase-3",
     phaseName: "Guided Practice" as const,
     sequence: 3,
-    description: "Practice cleaning logic before touching the real workbook"
+    description: "Check a duplicate receipt and compare counts and totals"
   },
   {
     id: "phase-4",
@@ -61,6 +61,6 @@ export const lesson05Phases = [
     id: "phase-6",
     phaseName: "Closing" as const,
     sequence: 6,
-    description: "Synthesize cleaning work, preview statistical analysis"
+    description: "Check the weekend summary and prepare for the forecast"
   }
 ]
