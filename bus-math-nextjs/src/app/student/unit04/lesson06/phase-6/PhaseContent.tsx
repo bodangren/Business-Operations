@@ -1,9 +1,10 @@
-/** @returns Check the chart source. */
+/** @returns The final check for the forecast and the linked charts. */
 export default function LessonContent() {
   return (
-    <section className="space-y-4">
-      <h3 className="text-xl font-semibold">Check the chart source</h3>
-      <p>Changing the scenario changes the linked Plan value in the dashboard. Adding a source row is a different test. The lesson charts use fixed ranges. Update the chart source and verify the new category if you add a weekend.</p>
+    <section className="max-w-4xl space-y-4">
+      <h3 className="text-xl font-semibold">Trace the value that changes</h3>
+      <p>Change the scenario and trace the planned waste rate from <code>Forecasting!B9</code> to <code>Dashboard!E7</code> and then to the Plan bar. Confirm that the other two bars stay the same and that the line chart shows Weekends 1–8.</p>
+      <p>Use the same check in the next lesson when you rehearse the full project.</p>
     </section>
   )
 }

@@ -9,6 +9,7 @@ import Unit01Lesson01Page from "@/app/student/unit01/lesson01/page"
 import Unit01Lesson02Page from "@/app/student/unit01/lesson02/page"
 import Unit01Lesson08Page from "@/app/student/unit01/lesson08/page"
 import Unit01Lesson09Page from "@/app/student/unit01/lesson09/page"
+import Unit04Lesson06Page from "@/app/student/unit04/lesson06/page"
 import Unit05Lesson03Page from "@/app/student/unit05/lesson03/page"
 
 describe("canonical lesson routes", () => {
@@ -49,5 +50,28 @@ describe("canonical lesson routes", () => {
 
     expect(document.getElementById("do")).not.toBeNull()
     expect(document.getElementById("check")).not.toBeNull()
+  })
+})
+
+describe("Unit 4 Lesson 6 dashboard", () => {
+  it("teaches the plan lookup and tests the fixed chart sources", () => {
+    render(<Unit04Lesson06Page />)
+
+    expect(screen.getByRole("figure", { name: "How data moves to the dashboard" })).toBeInTheDocument()
+    expect(screen.getByText("=COUNTIF(Plans[Scenario],ScenarioChoice)")).toBeInTheDocument()
+    expect(screen.getByText("=SUMIF(Plans[Scenario],ScenarioChoice,Plans[Plan prepared])")).toBeInTheDocument()
+    const rehearsal = screen.getByText("Show the High plan check")
+    expect(rehearsal.closest("details")).not.toHaveAttribute("open")
+    rehearsal.click()
+    expect(rehearsal.closest("details")).toHaveAttribute("open")
+
+    const build = document.getElementById("do")
+    expect(build).toHaveTextContent("A5:B13")
+    expect(build).toHaveTextContent("D5:E8")
+    expect(build).toHaveTextContent("Keep the eight history rows for this exercise.")
+    expect(build).toHaveTextContent("The order line and the Historical and Target bars stay the same.")
+    expect(screen.getByRole("link", { name: "Unit04_L06_Start.xlsx" })).toHaveAttribute(
+      "href", expect.stringMatching(/\/resources\/unit04-lesson06-student\.xlsx$/),
+    )
   })
 })
