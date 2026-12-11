@@ -86,9 +86,10 @@ describe("Unit 4 Lesson 7 project rehearsal", () => {
       "href", expect.stringMatching(/unit04-lesson07-student\.xlsx$/),
     )
     const build = document.getElementById("do")
-    for (const checkpoint of ["A14:E14", "C6:C13", "FORECAST.LINEAR", "A5:B13", "D5:E8", "B13"]) {
+    for (const checkpoint of ["A14:E14", "Data!A6:E13", "Analysis!A6", "Paste Values", "FORECAST.LINEAR", "A5:B13", "D5:E8", "B13"]) {
       expect(build).toHaveTextContent(checkpoint)
     }
+    expect(document.getElementById("learn")).toHaveTextContent("Start with an empty CleanPOS table")
     const check = screen.getByText("Show the three plan results").closest("details")
     expect(check).not.toHaveAttribute("open")
     check?.querySelector("summary")?.click()

@@ -7,14 +7,14 @@ export default function LessonContent() {
       <section id="rehearsal-data" className="scroll-mt-24 space-y-3">
         <h4 className="text-lg font-semibold">1. Data — Check the source</h4>
         <p>Compare the last record in <code>RawPOS</code>, <code>A14:E14</code>, with the eight rows above it. Find the same weekend number. Then compare orders, day text, units prepared, and units wasted. Leave both copies in Data. Keep only one copy in Analysis.</p>
-        <p className="rounded-md bg-indigo-50 p-3 text-indigo-950"><strong>Checkpoint.</strong> Row 14 matches row 8 for Weekend 3. Data has nine records. Analysis has eight.</p>
+        <p className="rounded-md bg-indigo-50 p-3 text-indigo-950"><strong>Checkpoint.</strong> Row 14 matches row 8 for Weekend 3. Keep all nine records on Data. Use the eight unique records in Analysis.</p>
       </section>
 
       <section id="rehearsal-analysis" className="scroll-mt-24 space-y-3">
-        <h4 className="text-lg font-semibold">2. Analysis — Clean and summarize</h4>
+        <h4 className="text-lg font-semibold">2. Analysis — Import, clean, and summarize</h4>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>Compare the eight supplied numeric rows in <code>CleanPOS</code> with Data. Check each weekend, order count, and prepared and wasted quantity.</li>
-          <li>In <code>C6</code>, use <code>INDEX</code> to read the day text for the current weekend. Use <code>TRIM</code> to remove extra spaces and <code>PROPER</code> to set the capitalization. Use the formula in the tutorial. Check that <code>C6:C13</code> contains <strong>Saturday</strong> in each row. Keep the first eight source rows in weekend order.</li>
+          <li>Copy <code>Data!A6:E13</code> after you confirm the duplicate. These eight rows contain all five fields. Select <code>Analysis!A6</code> and use <strong>Paste Values</strong>. Keep the headers in row 5. Check that <code>CleanPOS</code> contains Weekends 1–8 once each.</li>
+          <li>Replace the pasted day text in <code>C6</code> with the formula in the tutorial. <code>INDEX</code> reads the source day for the current weekend. <code>TRIM</code> removes extra spaces and <code>PROPER</code> sets the capitalization. Fill the formula through <code>C13</code>. Check for <strong>Saturday</strong> in each row. Keep the first eight source rows in weekend order.</li>
           <li>In <code>B16:B17</code>, use <code>COUNT</code> on the two Weekend columns. In <code>B18:B20</code>, use <code>AVERAGE</code>, <code>MEDIAN</code>, and <code>STDEV.S</code> on <code>CleanPOS[Orders]</code>. Confirm that there are eight numeric order values first.</li>
           <li>In <code>B21</code>, divide the total wasted units by the total prepared units. Use the eight clean records. Check that the prepared total is positive and format B21 as a percentage.</li>
         </ol>

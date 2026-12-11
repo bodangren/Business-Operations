@@ -1,6 +1,6 @@
 # Lesson 7 Project Rehearsal
 
-Open the Lesson 7 workbook for your group or download [Unit04_L07_Start.xlsx](unit04-lesson07-student.xlsx). All groups use the same records in this lesson. Keep the five sheet names. Enter formulas in the blue task cells. Write the decision and its evidence on Recommendation.
+Open the Lesson 7 workbook for your group or download [Unit04_L07_Start.xlsx](unit04-lesson07-student.xlsx). All groups use the same records in this lesson. Keep the five sheet names. The CleanPOS table starts empty. Write the decision and its evidence on Recommendation.
 
 ## 1. Data
 
@@ -8,9 +8,12 @@ Compare A14:E14 with the rows above it. Row 14 repeats row 8. Both show Weekend 
 
 ## 2. Analysis
 
-Check that the supplied numeric rows in CleanPOS agree with Data. Check for one row per weekend. Keep the first eight RawPOS rows in weekend order.
+1. After you confirm the duplicate, copy Data!A6:E13. This range contains the eight unique records and all five fields.
+2. Click Analysis!A6. On the Home tab, open the Paste menu and select Paste Values. Keep the headers in row 5.
+3. Check that CleanPOS contains Weekends 1–8 once each. Keep the first eight RawPOS rows in weekend order.
+4. Replace the pasted Day text with the formula below.
 
-**C6**. Read and clean the day label. Fill the formula through C13. All eight labels should read Saturday.
+**C6**. Read and clean the source day label. Fill the formula through C13. All eight labels should read Saturday.
 
 ```excel
 =PROPER(TRIM(INDEX(RawPOS[Day text],CleanPOS[[#This Row],[Weekend]])))
