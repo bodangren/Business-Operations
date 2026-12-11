@@ -128,6 +128,6 @@ If no plan passes both checks in the project, explain the trade-off. State what 
 
 ## Peer audit and handoff
 
-Check a partner's record counts, chart labels, and three plan results. Trace one cited number to the source. Give one strength, one point to explain, and one change to make.
+Check a partner's record counts, chart labels, and three plan results. Practice the presentation. Say which plan you would test and for which weekend. Show the forecast orders, the planned waste rate, and the available units. Trace one chart value to its source. Explain one uncertainty. Give one strength, one point to explain, and one change to make.
 
-In Lesson 8, open the workbook for your assigned group. State the business question and one risk. Identify your group's duplicate and complete Analysis. Use the same workbook in Lessons 9 and 10. Replace the rehearsal figures with your group's results.
+In Lesson 8, open the workbook for your assigned group. State the business question and one risk. Identify your group's duplicate and complete Analysis. Use the same workbook in Lessons 9 and 10. Replace the rehearsal figures with your group's results. In Lesson 9, rehearse for 4–5 minutes and record one change from peer feedback. In Lesson 10, present the revised decision from the same workbook.

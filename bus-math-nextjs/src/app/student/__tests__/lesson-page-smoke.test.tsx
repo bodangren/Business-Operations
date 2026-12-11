@@ -95,5 +95,6 @@ describe("Unit 4 Lesson 7 project rehearsal", () => {
     expect(check).toHaveAttribute("open")
     expect(check).toHaveTextContent("3.79%")
     expect(document.getElementById("check")).toHaveTextContent("Use the same file in Lessons 9 and 10.")
+    expect(document.getElementById("check")).toHaveTextContent("record one change from peer feedback")
   })
 })
