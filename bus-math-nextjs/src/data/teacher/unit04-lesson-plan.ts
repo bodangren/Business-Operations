@@ -1,3 +1,4 @@
+import { cafeProject, cafeQuestion } from "../unit04-project"
 import { UnitLessonPlan } from "@/types/lesson-plan"
 
 // Component Usage Schedule (Unit 04, Lessons 01–05)
@@ -14,7 +15,7 @@ export const unit04LessonPlan: UnitLessonPlan = {
   unitNumber: 4,
   unitTitle: "Data-Driven Café",
   description: "Complete 10-day lesson plan using statistical analysis and forecasting to optimize café operations",
-  essentialQuestion: "Given two years of POS data, what inventory and staffing plan will maximize weekend profits without raising waste above 3%?",
+  essentialQuestion: cafeQuestion,
   
   meta: {
     duration: "10 class periods (2 weeks)",
@@ -79,82 +80,11 @@ export const unit04LessonPlan: UnitLessonPlan = {
   // Stage 2: Assessment Evidence
   assessment: {
     performanceTask: {
-      title: "Café Management Presentation (Day 10)",
-      description: "90-second elevator pitch with supporting infographic poster",
-      scenario: "Students present their data-driven recommendations to the campus café manager and student staff, with the best plans being tested during the following weekend operations.",
-      requirements: [
-        "90-second elevator pitch explaining statistical findings and recommendations",
-        "Professional infographic poster displaying key data insights and proposed changes",
-        "Specific inventory and staffing plan that reduces waste to ≤3% while maximizing profits",
-        "Q&A responses demonstrating deep understanding of statistical analysis and business implications"
-      ],
-      context: "This mirrors real business consulting where data analysts present actionable recommendations to management teams who must implement changes with limited time and resources."
+      ...cafeProject.performanceTask,
+      description: "Present the decision to café management in 4–5 minutes.",
     },
-    milestones: [
-      {
-        day: 3,
-        title: "Clean Data & Flag Outliers", 
-        description: "Successfully prepared dataset with outlier identification",
-        criteria: [
-          "Raw POS data cleaned using Text-to-Columns, TRIM, and duplicate removal",
-          "Outliers identified using z-score analysis (|z| > 2 or 3 standard deviations)",
-          "Outliers appropriately flagged or removed with business justification",
-          "Descriptive statistics computed using Analysis ToolPak for key variables"
-        ]
-      },
-      {
-        day: 5,
-        title: "Forecast Automation & Validation (Advanced)",
-        description: "Scenario toggles, structured references, and audit checks in place",
-        criteria: [
-          "Forecast uses Excel Tables (structured references) with FORECAST.LINEAR",
-          "Scenario toggle implemented (Baseline vs PromoAdjusted) with dynamic recalculation",
-          "Audit panel flags addressed: stale dates, missing keys, negative units, invalid prices",
-          "Error handling (IFERROR/XLOOKUP defaults) and assumptions documented"
-        ]
-      },
-      {
-        day: 10,
-        title: "Deliver Plan & Simulate Next Weekend",
-        description: "Complete presentation with implementation roadmap",
-        criteria: [
-          "90-second pitch delivered professionally within time limit",
-          "Infographic poster effectively communicates key insights and recommendations",
-          "Specific, actionable plan addresses inventory, staffing, and waste reduction",
-          "Simulation shows projected impact on next weekend's operations"
-        ]
-      }
-    ],
-    rubric: [
-      {
-        name: "Analytical Depth",
-        weight: "45%",
-        exemplary: "Accurate statistical calculations; thoughtful outlier treatment with business justification; sound forecasting model with validated assumptions",
-        proficient: "Mostly correct statistics; appropriate outlier handling; reasonable forecast model with minor issues",
-        developing: "Some statistical errors; limited outlier analysis; weak or inaccurate forecasting approach"
-      },
-      {
-        name: "Realism of Plan", 
-        weight: "25%",
-        exemplary: "Highly feasible recommendations; specific order quantities and staff schedules; waste reduction to ≤3% with profit optimization",
-        proficient: "Generally realistic plan; clear recommendations; achieves waste target with reasonable profit impact",
-        developing: "Vague or unrealistic recommendations; unclear implementation; doesn't meet waste reduction target"
-      },
-      {
-        name: "Infographic Quality",
-        weight: "15%", 
-        exemplary: "Compelling visual story; excellent chart design; clear data communication; professional business appearance",
-        proficient: "Good visual appeal; appropriate charts; mostly clear communication; neat professional look",
-        developing: "Basic visuals; unclear charts; poor visual communication; unprofessional appearance"
-      },
-      {
-        name: "Reflection & Revision",
-        weight: "15%",
-        exemplary: "Insightful analysis of prediction accuracy; identifies model limitations; actionable improvements for future forecasting",
-        proficient: "Basic reflection on results; recognizes some limitations; suggests general improvements",
-        developing: "Limited reflection; doesn't recognize limitations; vague or unrealistic improvement suggestions"
-      }
-    ]
+    milestones: cafeProject.milestones,
+    rubric: cafeProject.rubric,
   },
 
   // Stage 3: Learning Plan  
@@ -674,146 +604,33 @@ export const unit04LessonPlan: UnitLessonPlan = {
           "Professional documentation templates"
         ]
       },
-      {
-        day: 8,
-        title: "PBL Milestone 1: Project Definition",
-        focus: "Define problem, scope, metrics, risks; set up Excel workbook skeleton",
-        duration: "45–60 minutes",
+      ...cafeProject.milestones.map(step => ({
+        day: step.day,
+        title: step.title,
+        focus: step.focus,
+        duration: "50 minutes",
         activities: [
           {
-            name: "Project Framing",
-            duration: "10 minutes",
-            description: "Clarify business goals and constraints with authentic context",
-            details: [
-              "Write problem statement tied to ≤3% weekend waste target",
-              "Identify stakeholders and success metrics",
-              "Confirm scope and timelines for prototype and presentation"
-            ]
-          },
-          {
-            name: "Data Inventory & Plan",
-            duration: "12 minutes",
-            description: "Plan data sources and file conventions",
-            details: [
-              "List dataset columns and cleaning steps (TRIM, Remove Duplicates)",
-              "Establish file naming convention and folder structure",
-              "Assign roles for data import and cleaning"
-            ]
-          },
-          {
-            name: "Excel Workbook Skeleton",
-            duration: "18 minutes",
-            description: "Create tabs and validations for future automation",
-            details: [
-              "Tabs: Data, Clean, Charts, Forecast, Dashboard, Audit",
-              "Add basic validations and error checks placeholders",
-              "Document assumptions and risks in an Audit/Notes area"
-            ]
-          },
-          {
-            name: "Milestone 1 Check & Submit",
-            duration: "5 minutes",
-            description: "Quick readiness review and brief submission",
-            details: [
-              "Confirm acceptance criteria met (brief + skeleton started)",
-              "Peer check‑in for clarity and feasibility",
-              "Upload brief and workbook draft"
-            ]
-          }
-        ],
-        materials: [
-          "Milestone 1 acceptance checklist",
-          "Data inventory template",
-          "Workbook skeleton guide",
-          "Group dataset links (g1–g6)"
-        ]
-      },
-      {
-        day: 9,
-        title: "PBL Milestone 2: Prototype + Rehearsal",
-        focus: "Build working prototype, validate, rehearse; collect structured peer feedback",
-        duration: "60 minutes (+20 min rehearsal & feedback)",
-        activities: [
-          {
-            name: "Prototype Build & Test",
-            duration: "25 minutes",
-            description: "Implement forecast, validations, and test scenarios",
-            details: [
-              "Implement FORECAST.LINEAR or use Regression output",
-              "Add validations, IFERROR defaults, and audit flags",
-              "Run test scenarios; record results and change notes"
-            ]
-          },
-          {
-            name: "Rehearsal Round 1",
-            duration: "20 minutes",
-            description: "Deliver timed practice; collect peer feedback",
-            details: [
-              "4–5 min timed delivery per team",
-              "Use PeerCritiqueForm categories aligned to rubric",
-              "Identify clarity gaps and data/visual issues"
-            ]
-          },
-          {
-            name: "Incorporate Feedback",
-            duration: "12 minutes",
-            description: "Refine model and narrative based on critique",
-            details: [
-              "Address validation flags and confusing visuals",
-              "Tighten storyline and transitions",
-              "Update test summary and change log"
-            ]
-          },
-          {
-            name: "Quick Check",
-            duration: "3 minutes",
-            description: "Confirm readiness for final presentations",
-            details: [
-              "All rubric areas addressed",
-              "Timing within 4–5 min window",
-              "Files named and organized for submission"
-            ]
-          }
-        ],
-        materials: [
-          "PeerCritiqueForm and rubric reference",
-          "Test scenario worksheet",
-          "Audit panel checklist",
-          "Timing tools"
-        ]
-      },
-      {
-        day: 10,
-        title: "PBL Milestone 3: Presentations + Peer Review",
-        focus: "Deliver final model and story; collect rubric‑aligned peer feedback; reflect",
-        duration: "45 minutes",
-        activities: [
-          {
-            name: "Presentation Block",
+            name: step.title,
             duration: "40 minutes",
-            description: "5 min setup; 6 groups × ~5 min; 5 min wrap",
-            details: [
-              "Presentations target 4–5 minutes plus brief Q&A",
-              "Audience uses PeerCritiqueForm aligned to standard rubric",
-              "Emphasis on accuracy, clarity, and decision impact"
-            ]
+            description: step.description,
+            details: step.criteria,
           },
           {
-            name: "Reflection & Submit",
-            duration: "5 minutes",
-            description: "Submit files and reflect on learning",
-            details: [
-              "Submit final workbook, slides, and collected peer reviews",
-              "Write short reflection focusing on CAP and next improvements"
-            ]
-          }
+            name: "Check the evidence",
+            duration: "10 minutes",
+            description: cafeProject.validation.teacherCheckpoints[step.day - 8],
+            details: step.deliverables,
+          },
         ],
-        materials: [
-          "Rubric reference and PeerCritiqueForm",
-          "Submission checklist",
-          "Reflection prompts"
-        ]
-      }
+        materials: ["Assigned group workbook", "Project rubric", "Presentation notes"],
+        watchFors: [
+          "Preserve all nine RawPOS records. Verify the first eight positions before INDEX.",
+          "Check the order z-score parentheses and the weekly rate weights. Compare SUMPRODUCT with total waste divided by total prepared.",
+          "Verify Dashboard E6 against HistoricalWaste. Check Weekend 9 in Forecasting B5.",
+          "Accept the short classroom formulas. Award full credit for a justified revision when no plan passes both checks.",
+        ],
+      })),
     ]
   },
 
@@ -835,7 +652,7 @@ export const unit04LessonPlan: UnitLessonPlan = {
       title: "Feedback Strategies",
       strategies: [
         "Specific & Technical: \"Your R-squared of 0.45 suggests moderate predictive power - consider additional variables\"",
-        "Business-Focused: \"Recommendations must address the 3% waste reduction target while maintaining profitability\"",
+        "Check the planned waste rate against 3% and compare available units with orders rounded up.",
         "Timely & Actionable: Feedback within 24 hours with clear improvement steps",
         "Multi-Source: Statistical accuracy feedback from instructor, business relevance from peers and stakeholders"
       ]

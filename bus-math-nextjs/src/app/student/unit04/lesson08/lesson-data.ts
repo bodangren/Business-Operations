@@ -9,21 +9,19 @@ export const lesson08Data = {
   sequence: 8,
   unitId: "mdrhlhv2yok8auw4s3s",
   learningObjectives: [
-    "Open the assigned group workbook and keep the five rehearsal sheets",
-    "Define the decision and state a risk",
-    "Verify the raw records and complete Analysis",
+    "Check the duplicate and use INDEX to build the seven-column CleanPOS table",
+    "Calculate weekly waste, order z-scores and weighted historical waste",
+    "Record a question, risk and source check in the assigned workbook"
   ],
   keyConcepts: [
-    "Group workbook continuity",
-    "Data source check",
-    "Project scope",
+    "Source order and duplicate records",
+    "Sample standard deviation and order z-scores",
+    "SUMPRODUCT and weighted waste"
   ],
   durationEstimateMinutes: 50,
-  pedagogicalApproach: [
-    "Team‑based project launch with assigned datasets, workbook setup, and milestone acceptance criteria"
-  ],
-  rationale: "Use the assigned group workbook with synthetic weekend data. Keep this file through Lesson 10.",
-  status: "Draft"
+  pedagogicalApproach: ["Group project with a workbook checkpoint"],
+  rationale: "Keep the same five sheets for Lessons 8–10. Each group has different synthetic data.",
+  status: "Revised"
 }
 
 
