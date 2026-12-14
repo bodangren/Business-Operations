@@ -9,22 +9,18 @@ export const lesson10Data = {
   sequence: 10,
   unitId: "mdrhlhv2yok8auw4s3s",
   learningObjectives: [
-    "Deliver a 4-5 minute presentation with confidence and clarity",
-    "Defend the recommendation using evidence from the workbook",
-    "Respond to audience questions about methodology and assumptions",
-    "Reflect on what made the recommendation believable"
+    "Present the Weekend 9 decision in 4–5 minutes",
+    "Trace a chart value and answer a question about a risk",
+    "Review two other teams and submit the final workbook"
   ],
   keyConcepts: [
-    "Professional presentation delivery",
-    "Evidence-based business recommendations",
-    "Stakeholder communication and Q&A",
-    "Project reflection and learning synthesis"
+    "Evidence trace",
+    "Demand uncertainty",
+    "Peer review"
   ],
   durationEstimateMinutes: 50,
-  pedagogicalApproach: [
-    "Final presentation with peer review and reflection"
-  ],
-  rationale: "Deliver your 4-5 minute presentation to the class. Show that your model is accurate and your plan is realistic. Review other teams using the rubric, and reflect on your performance.",
+  pedagogicalApproach: ["Group project with a workbook checkpoint"],
+  rationale: "Use the revised workbook to explain the decision to café management.",
   status: "Revised"
 }
 

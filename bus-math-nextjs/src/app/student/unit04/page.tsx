@@ -15,7 +15,7 @@ const unit04Data = {
   id: "mdrhlhv2yok8auw4s3s",
   title: "Unit 4: Data-Driven Café",
   description: "Which weekend plan can cover forecast demand and keep expected food waste at or below 3%?",
-  rationale: "Work with real café POS data to create data-driven recommendations for weekend operations optimization.",
+  rationale: "Use eight weekends of synthetic café records to recommend a preparation plan for Weekend 9.",
   sequence: 4,
   unitId: "unit04" as const,
 }

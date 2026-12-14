@@ -9,22 +9,18 @@ export const lesson09Data = {
   sequence: 9,
   unitId: "mdrhlhv2yok8auw4s3s",
   learningObjectives: [
-    "Build a working prototype with forecast logic and error validations",
-    "Document test scenarios and results",
-    "Rehearse a 4-5 minute presentation and incorporate peer feedback",
-    "Refine the recommendation based on critique"
+    "Forecast Weekend 9 and build two charts",
+    "Test Low, Base and High for waste and service",
+    "Rehearse for 4–5 minutes and record one revision"
   ],
   keyConcepts: [
-    "Prototype testing and validation",
-    "Test scenario documentation",
-    "Peer feedback and iterative revision",
-    "Presentation rehearsal"
+    "FORECAST.LINEAR and SUMIF",
+    "Waste and service checks",
+    "Peer feedback"
   ],
   durationEstimateMinutes: 50,
-  pedagogicalApproach: [
-    "Team-based prototype completion with peer critique and rehearsal"
-  ],
-  rationale: "Build a working prototype that uses your dataset and forecast logic. Add validations to catch errors. Rehearse your 4-5 minute story and gather peer feedback to make your message clear and convincing.",
+  pedagogicalApproach: ["Group project with a workbook checkpoint"],
+  rationale: "Use the Lesson 8 workbook to test the decision and revise the presentation.",
   status: "Revised"
 }
 
